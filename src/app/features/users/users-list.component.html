@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="users-container">
+    <div class="users-header">
+      <div class="header-content">
+        <fa-icon [icon]="faUsers" class="header-icon" aria-hidden="true"></fa-icon>
+        <h1 id="users-title">Team Members</h1>
+      </div>
+      <p id="users-description">Select a user to view their tasks</p>
+    </div>
+
+    <div *ngIf="loading()" 
+         class="loading" 
+         role="status" 
+         aria-live="polite">
+      <fa-icon [icon]="faSpinner" [spin]="true" aria-hidden="true"></fa-icon>
+      <span>Loading users...</span>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error()" 
+         class="error" 
+         role="alert" 
+         aria-live="assertive">
+      <fa-icon [icon]="faExclamationCircle" aria-hidden="true"></fa-icon>
+      <span>{{ error() }}</span>
+    </div>
+
+    <!-- Users Grid with Pagination -->
+    <div *ngIf="!loading() && !error() && users().length > 0">
+      <div class="page-info">
+        <span>Showing {{ userStartIndex() }} - {{ userEndIndex() }} of {{ totalUsers() }} users</span>
+        <span class="page-size">Page {{ userCurrentPage() }} of {{ userTotalPages() }}</span>
+      </div>
+
+      <div class="users-grid">
+        <button *ngFor="let user of paginatedUsers(); trackBy: trackById; let i = index" 
+                class="user-button user-card" 
+                (click)="goToUser(user.id)"
+                [attr.aria-label]="'View todos for ' + user.name">
+          <span class="user-index">{{ userStartIndex() + i }}</span>
+          <span class="user-avatar" aria-hidden="true">
+            <fa-icon [icon]="faUserCircle"></fa-icon>
+          </span>
+          <div class="user-info">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-email">{{ user.email }}</span>
+          </div>
+          <fa-icon [icon]="faArrowRight" class="arrow-icon" aria-hidden="true"></fa-icon>
+        </button>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-controls">
+        <button class="pagination-button" 
+                [disabled]="userCurrentPage() === 1"
+                (click)="onUserPageChange(1)">
+          <fa-icon [icon]="faAngleDoubleLeft"></fa-icon>
+        </button>
+        <button class="pagination-button" 
+                [disabled]="userCurrentPage() === 1"
+                (click)="onUserPageChange(userCurrentPage() - 1)">
+          <fa-icon [icon]="faAngleLeft"></fa-icon>
+        </button>
+        
+        <span class="page-numbers">
+          <button *ngFor="let page of userVisiblePages()" 
+                  class="page-number" 
+                  [class.active]="userCurrentPage() === page"
+                  (click)="onUserPageChange(page)">
+            {{ page }}
+          </button>
+        </span>
+
+        <button class="pagination-button" 
+                [disabled]="userCurrentPage() === userTotalPages()"
+                (click)="onUserPageChange(userCurrentPage() + 1)">
+          <fa-icon [icon]="faAngleRight"></fa-icon>
+        </button>
+        <button class="pagination-button" 
+                [disabled]="userCurrentPage() === userTotalPages()"
+                (click)="onUserPageChange(userTotalPages())">
+          <fa-icon [icon]="faAngleDoubleRight"></fa-icon>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!loading() && !error() && users().length === 0" 
+         class="empty-state" 
+         role="status">
+      <fa-icon [icon]="faUsers" size="4x" aria-hidden="true"></fa-icon>
+      <h3>No users found</h3>
+      <p>There are no users to display at the moment.</p>
+    </div>
+  </div>
+</div>

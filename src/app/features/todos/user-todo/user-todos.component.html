@@ -1,0 +1,108 @@
+<div class="container">
+  <button class="back-button" 
+          (click)="goBack()"
+          aria-label="Go back to users list">
+    <fa-icon [icon]="faArrowLeft" aria-hidden="true"></fa-icon>
+    Back to Users
+  </button>
+  
+  <div class="todos-container">
+    <div class="todos-header">
+      <div class="header-content">
+        <fa-icon [icon]="faUser" class="header-icon" aria-hidden="true"></fa-icon>
+        <h1 id="todos-title">{{ selectedUser()?.name }}'s Todos</h1>
+      </div>
+      <div class="user-details" *ngIf="selectedUser() as user">
+        <span class="user-detail-item">
+          <fa-icon [icon]="faEnvelope" aria-hidden="true"></fa-icon>
+          {{ user.email }}
+        </span>
+        <span class="user-detail-item" *ngIf="user.company?.name">
+          <fa-icon [icon]="faBuilding" aria-hidden="true"></fa-icon>
+          {{ user.company.name }}
+        </span>
+      </div>
+    </div>
+
+    <div class="todos-stats">
+      <div class="stat">
+        <fa-icon [icon]="faCheckCircle" class="completed-icon"></fa-icon>
+        <span class="stat-value">{{ completedCount() }}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat">
+        <fa-icon [icon]="faCircle" class="pending-icon"></fa-icon>
+        <span class="stat-value">{{ remainingCount() }}</span>
+        <span class="stat-label">Remaining</span>
+      </div>
+      <div class="stat">
+        <fa-icon [icon]="faTasks" class="total-icon"></fa-icon>
+        <span class="stat-value">{{ totalCount() }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+    </div>
+
+    <app-add-todo (todoAdded)="onTodoAdded()"></app-add-todo>
+
+    <div *ngIf="loading()" 
+         class="loading">
+      <fa-icon [icon]="faSpinner" [spin]="true"></fa-icon>
+      Loading todos...
+    </div>
+
+    <div *ngIf="error()" 
+         class="error">
+      <fa-icon [icon]="faExclamationCircle"></fa-icon>
+      {{ error() }}
+    </div>
+
+    <div *ngIf="!loading() && !error() && todos().length === 0" 
+         class="empty-state">
+      <fa-icon [icon]="faTasks" size="4x"></fa-icon>
+      <h3>No todos yet</h3>
+      <p>Add your first todo using the form above!</p>
+    </div>
+
+    <div *ngIf="!loading() && !error() && todos().length > 0">
+      <div class="page-info">
+        <span>Showing {{ startIndex() }} - {{ endIndex() }} of {{ totalCount() }} todos</span>
+        <span class="page-size">Page {{ currentPage() }} of {{ totalPages() }}</span>
+      </div>
+
+      <ul class="todos-list">
+        <li *ngFor="let todo of paginatedTodos(); trackBy: trackById; let i = index" 
+            class="todo-item" 
+            [class.completed]="todo.completed">
+          <label class="todo-label">
+            <span class="todo-index">{{ startIndex() + i }}</span>
+            
+            <span class="checkbox-container">
+              <input 
+                type="checkbox" 
+                class="todo-checkbox"
+                [checked]="todo.completed" 
+                (change)="toggleTodo(todo)"
+                [id]="'todo-' + todo.id"
+              />
+              <span class="check-custom">
+                <fa-icon [icon]="faCheckSquare"></fa-icon>
+              </span>
+            </span>
+            
+            <span class="todo-title">{{ todo.title }}</span>
+          </label>
+        </li>
+      </ul>
+
+      <app-pagination
+        [currentPage]="currentPage()"
+        [totalItems]="totalCount()"
+        [pageSize]="pageSize"
+        [showInfo]="false"
+        [showPageSize]="false"
+        [maxVisiblePages]="5"
+        (onPageChange)="onPageChange($event)"
+      ></app-pagination>
+    </div>
+  </div>
+</div>

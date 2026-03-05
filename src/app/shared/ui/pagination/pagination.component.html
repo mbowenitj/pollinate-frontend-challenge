@@ -1,0 +1,56 @@
+<div class="pagination-container" *ngIf="totalPages > 1">
+  <div class="pagination-info" *ngIf="showInfo">
+    <span>
+      Showing {{ startIndex }} - {{ endIndex }} of {{ totalItems }} items
+    </span>
+    <span class="page-size-info" *ngIf="showPageSize">
+      <fa-icon [icon]="faAngleDoubleRight"></fa-icon>
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+  </div>
+
+  <div class="pagination-controls" [class.justify-center]="!showInfo">
+    <!-- First Page Button -->
+    <button 
+      class="pagination-button" 
+      [disabled]="isFirstPage"
+      (click)="onPageClick(1)"
+      title="First page">
+      <fa-icon [icon]="faAngleDoubleLeft"></fa-icon>
+    </button>
+
+    <button 
+      class="pagination-button" 
+      [disabled]="isFirstPage"
+      (click)="onPageClick(currentPage - 1)"
+      title="Previous page">
+      <fa-icon [icon]="faAngleLeft"></fa-icon>
+    </button>
+    
+    <div class="page-numbers">
+      <button 
+        *ngFor="let page of visiblePages"
+        class="page-number" 
+        [class.active]="currentPage === page"
+        (click)="onPageClick(page)">
+        {{ page }}
+      </button>
+    </div>
+
+    <button 
+      class="pagination-button" 
+      [disabled]="isLastPage"
+      (click)="onPageClick(currentPage + 1)"
+      title="Next page">
+      <fa-icon [icon]="faAngleRight"></fa-icon>
+    </button>
+
+    <button 
+      class="pagination-button" 
+      [disabled]="isLastPage"
+      (click)="onPageClick(totalPages)"
+      title="Last page">
+      <fa-icon [icon]="faAngleDoubleRight"></fa-icon>
+    </button>
+  </div>
+</div>

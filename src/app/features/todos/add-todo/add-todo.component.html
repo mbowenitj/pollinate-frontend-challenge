@@ -1,0 +1,34 @@
+<form [formGroup]="form" 
+      (ngSubmit)="submit()" 
+      class="add-todo-form"
+      aria-label="Add new todo form">
+  
+  <label for="todo-title" class="sr-only">Todo title</label>
+  <input 
+    id="todo-title"
+    type="text" 
+    formControlName="title" 
+    placeholder="What needs to be done?"
+    class="todo-input"
+    aria-label="Enter todo title"
+    aria-required="true"
+    [attr.aria-invalid]="form.get('title')?.invalid && form.get('title')?.touched"
+    [attr.aria-describedby]="form.get('title')?.invalid && form.get('title')?.touched ? 'title-error' : null"
+  />
+  
+  <div *ngIf="form.get('title')?.invalid && form.get('title')?.touched" 
+       id="title-error" 
+       class="error-message" 
+       role="alert">
+    Title is required
+  </div>
+  
+  <button type="submit" 
+          [disabled]="form.invalid" 
+          class="add-button"
+          aria-label="Add todo"
+          [attr.aria-disabled]="form.invalid">
+    <fa-icon [icon]="faPlus" aria-hidden="true"></fa-icon>
+    Add Todo
+  </button>
+</form>
