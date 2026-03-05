@@ -73,104 +73,77 @@ ng test
 
 ## Key Architectural Decisions
 1. Signal-Based State Management
-Used Angular signals for reactive state management with computed values for derived data. This provides:
+- Used Angular signals for reactive state management with computed values for derived data. This provides:
 
-Predictable state updates with immutable patterns
+- Predictable state updates with immutable patterns
 
-Fine-grained reactivity without external libraries
+- Fine-grained reactivity without external libraries
 
-Smaller bundle size compared to NgRx or Akita
+- Smaller bundle size compared to NgRx or Akita
 
 2. Feature-Based Structure
-Organized code by features (users, todos) rather than by technical role. This makes it easy to:
-
-Add new features without affecting existing ones
-
-Implement lazy loading at the feature level
-
-Maintain clear separation of concerns
+- Organized code by features (users, todos) rather than by technical role. This makes it easy to:
+- Add new features without affecting existing ones
+- Implement lazy loading at the feature level
+- Maintain clear separation of concerns
 
 3. Lazy Loading Routes
-Implemented lazy loading for all feature routes to:
-
-Reduce initial bundle size
-
-Improve initial load time
-
-Scale efficiently as the application grows
+- Implemented lazy loading for all feature routes to:
+- Reduce initial bundle size
+- Improve initial load time
+- Scale efficiently as the application grows
 
 4. Performance Optimizations
-ChangeDetectionStrategy.OnPush throughout to minimize change detection cycles
-
-Pagination for large lists (10 items per page)
-
-TrackBy functions for all *ngFor loops
-
-Computed signals to avoid unnecessary recalculations
+- ChangeDetectionStrategy.OnPush throughout to minimize change detection cycles
+- Pagination for large lists (10 items per page)
+- TrackBy functions for all *ngFor loops
+- Computed signals to avoid unnecessary recalculations
 
 5. Reusable Pagination Component
-Created a generic pagination component that handles:
-
-Page calculation and navigation
-
-Visible page numbers with smart ellipsis
-
-Accessibility attributes for screen readers
+- Created a generic pagination component that handles:
+- Page calculation and navigation
+- Visible page numbers with smart ellipsis
+- Accessibility attributes for screen readers
 
 6. Accessibility First
-Semantic HTML elements throughout
-
-ARIA labels and roles for all interactive elements
-
-Keyboard navigation support
-
-Proper focus management
+- Semantic HTML elements throughout
+- ARIA labels and roles for all interactive elements
+- Keyboard navigation support
+- Proper focus management
 
 7. CSS Variables for Theming
-Used CSS custom properties for consistent theming:
-
-Easy to customize colors globally
-
-Dark mode ready
-
-Consistent design language across components
+- Used CSS custom properties for consistent theming:
+- Easy to customize colors globally
+- Dark mode ready
+- Consistent design language across components
 
 ## What I'd Improve With More Time
 1. Virtual Scrolling
-Implement CDK Virtual Scroll for truly massive lists to improve performance with hundreds of items.
+- Implement CDK Virtual Scroll for truly massive lists to improve performance with hundreds of items.
 
 2. Dark Mode
-Add dark mode support using CSS variables and media queries.
+- Add dark mode support using CSS variables and media queries.
 
-3. E2E Testing
-Add Playwright or Cypress tests for critical user journeys:
+3. Error Tracking
+- Integrate Sentry for production error monitoring and user feedback.
 
-User selection flow
+4. Request Caching
+- Implement HTTP caching with refresh strategies to reduce API calls and improve offline experience.
 
-Todo addition and toggling
+5. Animations
+- Add smooth transitions for page changes and todo completion toggling.
 
-Pagination navigation
+6. Search and Filter
+- Add search functionality for users and todos with debounced input.
 
-4. Error Tracking
-Integrate Sentry for production error monitoring and user feedback.
+7. Bulk Actions
+- Allow batch completion/deletion of todos.
 
-5. Request Caching
-Implement HTTP caching with refresh strategies to reduce API calls and improve offline experience.
+8. Keyboard Shortcuts
+- Add keyboard shortcuts for power users (e.g., Ctrl+N for new todo).
 
-6. Animations
-Add smooth transitions for page changes and todo completion toggling.
-
-7. Search and Filter
-Add search functionality for users and todos with debounced input.
-
-8. Bulk Actions
-Allow batch completion/deletion of todos.
-
-9. Keyboard Shortcuts
-Add keyboard shortcuts for power users (e.g., Ctrl+N for new todo).
-
-10. PWA Support
-Convert to Progressive Web App for offline capability and mobile installation.
+9. PWA Support
+- Convert to Progressive Web App for offline capability and mobile installation.
 
 
 
