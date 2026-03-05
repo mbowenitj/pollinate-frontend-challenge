@@ -40,7 +40,7 @@ node -v
 ## Clone repo
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/mbowenitj/pollinate-frontend-challenge.git
 ```
 ## Navigate to the project directory
 
